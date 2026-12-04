@@ -4,10 +4,12 @@ using UnityEngine;
 
 public class Bird : MonoBehaviour
 {
-    private bool isDead = false; // Start is called before the first frame update
+    public float upForce = 200f;
+    private bool isDead = false;
+    private Rigidbody2D rb2d;
     void Start()
     {
-        
+        rb2d = GetComponent<Rigidbody2D> ();
     }
 
     // Update is called once per frame
@@ -15,7 +17,15 @@ public class Bird : MonoBehaviour
     {
         if (isDead == false)
         {
-            if (input.GetMousebuttonDown())
+            if (Input.GetMouseButtonDown (0))
+            {
+                rb2d.velocity = Vector2.zero;
+                rb2d.AddForce(new Vector2(0, upForce));
+            }
         }
+    }
+    void OnCollisionEnter2D()
+    {
+        isDead = true;
     }
 }
